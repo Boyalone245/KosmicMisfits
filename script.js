@@ -362,7 +362,7 @@ if (document.readyState === "complete") {
     });
 }
 
-// FIRST GAME LEADERBOARD
+const API_BASE = "https://kosmicmisfits-backend.vercel.app";
 
 async function getLeaderboard() {
     const leaderboardContainer =
@@ -374,9 +374,7 @@ async function getLeaderboard() {
     }
 
     try {
-        const response = await fetch(
-            "http://localhost:3000/api/leaderboard"
-        );
+        const response = await fetch(`${API_BASE}/api/leaderboard`);
 
         if (!response.ok) {
             throw new Error(`Request failed: ${response.status}`);
@@ -443,10 +441,7 @@ async function getLeaderboardDragondarsh() {
     }
 
     try {
-        const response = await fetch(
-            "http://localhost:3000/api/leaderboard-2"
-        );
-
+        const response = await fetch(`${API_BASE}/api/leaderboard-2`);
         if (!response.ok) {
             throw new Error(`Request failed: ${response.status}`);
         }
@@ -523,11 +518,7 @@ async function getcosmickstackleaderboard() {
         return;
     }
 
-    try {
-        const response = await fetch(
-            "http://localhost:3000/api/leaderboard-3"
-        );
-
+    try {fetch(`${API_BASE}/api/leaderboard-3`);
         if (!response.ok) {
             throw new Error(`Request failed: ${response.status}`);
         }
@@ -608,9 +599,7 @@ async function getAvalancheLeaderboard() {
     }
 
     try {
-        const response = await fetch(
-            "http://localhost:3000/api/leaderboard-4"
-        );
+        const response = await fetch(`${API_BASE}/api/leaderboard-4`);
 
         if (!response.ok) {
             throw new Error(`Request failed: ${response.status}`);
@@ -694,9 +683,7 @@ async function getGame5Leaderboard() {
     }
 
     try {
-        const response = await fetch(
-            "http://localhost:3000/api/leaderboard-5"
-        );
+        const response = await fetch(`${API_BASE}/api/leaderboard-5`);
 
         if (!response.ok) {
             throw new Error(`Request failed: ${response.status}`);
