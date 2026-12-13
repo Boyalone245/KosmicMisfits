@@ -506,8 +506,7 @@ async function getLeaderboardDragondarsh() {
 
 getLeaderboardDragondarsh();
 
-// THIRD GAME: COSMIC STACK LEADERBOARD
-
+```javascript
 async function getcosmickstackleaderboard() {
     const leaderboardContainer = document.getElementById(
         "cosmickStackLeaderboard"
@@ -520,6 +519,7 @@ async function getcosmickstackleaderboard() {
 
     try {
         const response = await fetch(`${API_BASE}/api/leaderboard-3`);
+
         if (!response.ok) {
             throw new Error(`Request failed: ${response.status}`);
         }
@@ -584,6 +584,7 @@ async function getcosmickstackleaderboard() {
         `;
     }
 }
+```
 
 getcosmickstackleaderboard();
 
