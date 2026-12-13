@@ -518,7 +518,8 @@ async function getcosmickstackleaderboard() {
         return;
     }
 
-    try {fetch(`${API_BASE}/api/leaderboard-3`);
+    try {
+        const response = await fetch(`${API_BASE}/api/leaderboard-3`);
         if (!response.ok) {
             throw new Error(`Request failed: ${response.status}`);
         }
