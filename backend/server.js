@@ -3,18 +3,28 @@ const cors = require("cors");
 
 const app = express();
 
+const allowedOrigins = [
+    "http://127.0.0.1:5500",
+    "https://kosmicmisfits.com",
+    "https://www.kosmicmisfits.com"
+];
+
 app.use(cors({
-    origin: "http://127.0.0.1:5500"
+    origin: function (origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS"));
+        }
+    }
 }));
 
 app.use(express.json());
 
-// BACKEND STATUS
 app.get("/", (req, res) => {
     res.send("Backend is running!");
 });
 
-// API TEST
 app.get("/api/test", (req, res) => {
     res.json({
         message: "API connection successful",
@@ -22,7 +32,6 @@ app.get("/api/test", (req, res) => {
     });
 });
 
-// FIRST LEADERBOARD
 app.get("/api/leaderboard", async (req, res) => {
     try {
         const response = await fetch(
@@ -48,7 +57,6 @@ app.get("/api/leaderboard", async (req, res) => {
     }
 });
 
-// SECOND LEADERBOARD - DRAGONDARSH
 app.get("/api/leaderboard-2", async (req, res) => {
     try {
         const response = await fetch(
@@ -74,7 +82,6 @@ app.get("/api/leaderboard-2", async (req, res) => {
     }
 });
 
-// THIRD LEADERBOARD - COSMIC STACK
 app.get("/api/leaderboard-3", async (req, res) => {
     try {
         const response = await fetch(
@@ -104,7 +111,7 @@ app.get("/api/leaderboard-3", async (req, res) => {
         });
     }
 });
-// FOURTH LEADERBOARD - AVALANCHE
+
 app.get("/api/leaderboard-4", async (req, res) => {
     try {
         const response = await fetch(
@@ -138,7 +145,7 @@ app.get("/api/leaderboard-5", async (req, res) => {
             "https://zingy-koan-628z.here.now/.herenow/data/scores?limit=100"
         );
         if (!response.ok){
-            return res.status.json({
+            return res.status(response.status).json({
                 error:"failed to fetch leaderboard "
             });
         }
@@ -153,7 +160,11 @@ app.get("/api/leaderboard-5", async (req, res) => {
         });
     }
 })
-// START SERVER
-app.listen(3000, () => {
-    console.log("Server running on port 3000");
-});
+module.exports = app;
+
+
+if (!process.env.VERCEL) {
+    app.listen(3000, () => {
+        console.log("Server running on port 3000");
+    });
+}
