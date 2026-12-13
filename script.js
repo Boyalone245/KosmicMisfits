@@ -166,7 +166,6 @@ if (NFT_view_port.length > 0) {
     }
 }
 
-// REVEAL ANIMATIONS
 
 const revealElements = document.querySelectorAll(
     ".teamhighlight, .topCharacters, .loreInfo"
@@ -291,6 +290,8 @@ if ("IntersectionObserver" in window) {
     lazyVideos.forEach(activateVideo);
 }
 
+
+
 // PRELOADER
 
 closeAllPanels();
@@ -309,6 +310,8 @@ function finishLoading() {
 
     loadingFinished = true;
 
+    clearInterval(loaderInterval);
+
     if (!preloader || !percentage || !progress) {
         document.body.classList.remove("loading");
         return;
@@ -324,10 +327,7 @@ function finishLoading() {
 }
 
 const loaderInterval = setInterval(() => {
-    if (loadingFinished) {
-        clearInterval(loaderInterval);
-        return;
-    }
+    if (loadingFinished) return;
 
     loaderProgressValue = Math.min(
         loaderProgressValue + 4,
@@ -343,24 +343,14 @@ const loaderInterval = setInterval(() => {
     }
 }, 100);
 
+// Finish when all page resources load.
 window.addEventListener("load", finishLoading, {
     once: true
 });
 
-if (document.readyState === "complete") {
-    finishLoading();
+// Safety fallback: never leave the user stuck on the preloader.
+setTimeout(finishLoading, 12000);
 
-} else {
-    window.addEventListener("DOMContentLoaded", () => {
-        setTimeout(() => {
-            if (document.readyState === "complete") {
-                finishLoading();
-            }
-        }, 8000);
-    }, {
-        once: true
-    });
-}
 
 const API_BASE = "https://kosmicmisfits-backend.vercel.app";
 
@@ -506,7 +496,8 @@ async function getLeaderboardDragondarsh() {
 
 getLeaderboardDragondarsh();
 
-```javascript
+// THIRD GAME: COSMIC STACK LEADERBOARD
+
 async function getcosmickstackleaderboard() {
     const leaderboardContainer = document.getElementById(
         "cosmickStackLeaderboard"
@@ -519,7 +510,6 @@ async function getcosmickstackleaderboard() {
 
     try {
         const response = await fetch(`${API_BASE}/api/leaderboard-3`);
-
         if (!response.ok) {
             throw new Error(`Request failed: ${response.status}`);
         }
@@ -584,7 +574,6 @@ async function getcosmickstackleaderboard() {
         `;
     }
 }
-```
 
 getcosmickstackleaderboard();
 
